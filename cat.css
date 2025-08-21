@@ -1,0 +1,821 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root { 
+  --black: #14011e;
+}
+
+html {
+  width: 100%;
+  height: 100%;
+}
+body {
+  background-color: rgb(126, 2, 126);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  /* border: 10px solid red; */
+  position: relative;
+  width: 820px;
+  height: 620px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mainwindow {
+  width: 220px;
+  height: 270px;
+  border: 8px solid rgb(85, 4, 85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 4px -4px rgba(250, 176, 244, 0.997) inset,
+    -4px -5px rgba(250, 176, 244, 0.997) inset,
+    0px 0px rgba(250, 176, 244, 0.997), 0px 0px rgba(250, 176, 244, 0.997) inset;
+}
+
+.windowtop {
+  width: 207px;
+  border: 8px rgb(85, 4, 85) solid;
+  box-shadow: 0px 0px rgba(250, 176, 244, 0.997),
+    0px 0px rgba(250, 176, 244, 0.997), 0px 0px rgba(250, 176, 244, 0.997),
+    0px -5px rgba(250, 176, 244, 0.997);
+
+  position: absolute;
+  top: 45%;
+  right: 0rem;
+}
+
+.moon {
+  width: 4rem;
+  height: 4rem;
+  background-color: rgb(255, 255, 255);
+  border-radius: 50%;
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+  box-shadow: 4px 0px 20px 3px rgb(255, 255, 255, 0.25),
+    -4px 0px 20px 3px rgb(255, 255, 255, 0.25),
+    0px 4px 20px 3px rgb(255, 255, 255, 0.25),
+    0px -4px 20px 3px rgb(255, 255, 255, 0.25);
+}
+
+.moon .circ1 {
+  position: absolute;
+  top: 1.6rem;
+  right: 0.8rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background-color: lightgray;
+}
+
+.moon .circ2 {
+  position: absolute;
+  top: 0.8rem;
+  right: 2.4rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background-color: lightgray;
+}
+.moon .circ3 {
+  position: absolute;
+  top: 2.4rem;
+  right: 2.4rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background-color: lightgray;
+}
+
+.lightcircle1 {
+  position: absolute;
+  top: -4rem;
+  right: -3.5rem;
+  width: 15rem;
+  height: 15rem;
+
+  border-radius: 42%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.lightcircle2 {
+  /* position:absolute;
+top:1.5rem;
+right:2rem;  */
+
+  width: 12rem;
+  height: 12rem;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 47%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.lightcircle3 {
+  width: 8rem;
+  height: 8rem;
+
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.061);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.stars {
+  position: relative;
+  width: 110px;
+  height: 100px;
+  transform: translate(-0rem, -4rem);
+}
+
+.star1 {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: white;
+  filter: blur(0.7px);
+}
+.star1 {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background-color: white;
+  filter: blur(0.8px);
+}
+
+.star2 {
+  position: absolute;
+  top: 3rem;
+  left: 0.5rem;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background-color: white;
+  filter: blur(1px);
+}
+
+.star3 {
+  position: absolute;
+  top: 1.5rem;
+  left: 2.5rem;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: white;
+  filter: blur(0.9px);
+}
+
+.star4 {
+  position: absolute;
+  top: 3.5rem;
+  left: 3rem;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: white;
+  filter: blur(0.9px);
+}
+
+.star5 {
+  position: absolute;
+  top: 4rem;
+  left: 5rem;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: white;
+  filter: blur(0.9px);
+}
+
+.ghostcontainer {
+  width: 5rem;
+  height: 5.5rem;
+  /* background-color:red; */
+  z-index: -1;
+  position: relative;
+  transform: translate(-6rem, 3rem);
+  overflow: hidden;
+  animation-name: ghost, ghostx;
+  animation-delay: 3s, 6s;
+  animation-duration: 0.7s, 0.7s;
+  animation-direction: alternate, alternate;
+  animation-fill-mode: forwards;
+  opacity: 0;
+}
+
+@keyframes ghost {
+  0% {
+    transform: translate(-200px, 3rem);
+  }
+  to {
+    transform: translate(-6rem, 3rem);
+    opacity: 1;
+  }
+}
+
+@keyframes ghostx {
+  from {
+    transform: translate(-6rem, 3rem);
+  }
+  to {
+    transform: translate(-200px, 2rem);
+  }
+}
+
+.ghost {
+  position: absolute;
+  bottom: 1rem;
+  left: 0.5rem;
+  width: 2.75rem;
+  height: 3.25rem;
+  background-color: white;
+  border-top-left-radius: 40px;
+  border-top-right-radius: 40px;
+  border-bottom-left-radius: 30%;
+  border-bottom-right-radius: 10px;
+  animation-name: ghosts;
+  transition: 2s;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+  animation-timing-function: forwardss;
+  animation-play-state: running;
+  animation-direction: alternate;
+}
+
+@keyframes ghosts {
+  from {
+    transform: translateY(-5px);
+  }
+  to {
+    transform: translateY(5px);
+  }
+}
+
+.ghostleg1 {
+  position: absolute;
+  bottom: -0.3rem;
+  left: 0.8rem;
+  width: 15px;
+  height: 30px;
+  border-radius: 75%;
+  background-color: rgb(126, 2, 126);
+  animation-name: ghosts;
+  transition: 2s;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.ghostleg2 {
+  position: absolute;
+  bottom: -0.3rem;
+  left: 2rem;
+  width: 15px;
+  height: 30px;
+  border-radius: 75%;
+  background-color: rgb(126, 2, 126);
+  animation-name: ghosts;
+  transition: 2s;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.ghosteye1 {
+  position: absolute;
+  bottom: 3rem;
+  left: 2.2rem;
+  width: 10px;
+  height: 11px;
+  border-radius: 40%;
+  background-color: #14011e;
+  animation-name: ghosts;
+  transition: 2s;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.ghosteye2 {
+  position: absolute;
+  bottom: 3rem;
+  left: 1.4rem;
+  width: 10px;
+  height: 11px;
+  border-radius: 40%;
+  background-color: #14011e;
+  animation-name: ghosts;
+  transition: 2s;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.dot1 {
+  position: absolute;
+  bottom: 1rem;
+  left: 0.5rem;
+  width: 6.5px;
+  height: 10px;
+  border-radius: 75%;
+  background-color: white;
+
+  animation-name: ghosts;
+  transition: 2s;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.dot2 {
+  position: absolute;
+  bottom: 1rem;
+  left: 2.75rem;
+  width: 6.5px;
+  height: 10px;
+  border-radius: 75%;
+  background-color: white;
+
+  animation-name: ghosts;
+  transition: 2s;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.dot3 {
+  position: absolute;
+  bottom: 0.95rem;
+  left: 1.6rem;
+  width: 7px;
+  height: 10px;
+  border-radius: 75%;
+  background-color: white;
+
+  animation-name: ghosts;
+  transition: 2s;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.catstand {
+  position: absolute;
+  bottom: 10.5rem;
+  left: 18rem;
+  width: 240px;
+  border: 8px rgb(85, 4, 85) solid;
+}
+
+.lightreflect {
+  /*for the border in the middle of the window*/
+  width: 136px;
+  height: 15.5px;
+  border-top-left-radius: 50px;
+  border-bottom-left-radius: 15px;
+  background-color: rgba(113, 13, 113, 0.624);
+  z-index: 10;
+  position: absolute;
+  top: 7.23rem;
+  right: 0rem;
+}
+
+.standlight {
+  width: 35px;
+  height: 15.5px;
+  background-color: rgba(201, 83, 201, 0.624);
+  z-index: 10;
+  position: absolute;
+  bottom: 10.5rem;
+  left: 30.85rem;
+}
+
+.lightreflecty {
+  /*for the light border at the right of the window*/
+  width: 8px;
+  height: 100px;
+  border-top-left-radius: 50px;
+  /* border-bottom-left-radius:15px; */
+  background-color: rgba(201, 83, 201, 0.624);
+  z-index: 10;
+  position: absolute;
+  bottom: 11.4rem;
+  left: 32rem;
+}
+
+.lightreflectyd {
+  /*for the dark border at the right of the window*/
+  width: 8px;
+  height: 136px;
+
+  border-bottom-right-radius: 50px;
+  background-color: rgba(113, 13, 113, 0.624);
+  z-index: 10;
+  position: absolute;
+  bottom: 17.52rem;
+  left: 32.01rem;
+}
+
+.catstandx {
+  /*the light on the cat stand from the left side*/
+  width: 125px;
+  height: 14.3px;
+
+  background-color: rgba(123, 5, 123, 0.624);
+  z-index: 10;
+  position: absolute;
+  bottom: 10.54rem;
+  left: 21.44rem;
+}
+
+/* || CAT */
+
+.catcontainer {
+  width: 8rem;
+  height: 7.5rem;
+  /* border:2px solid red; */
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+
+.catlegs {
+  position: absolute;
+  bottom: 1px;
+  right: 1rem;
+  width: 4.5rem;
+  height: 9px;
+  background-color: var(--black);
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+  box-shadow: 0px 1px rgba(250, 176, 244, 0.997) inset;
+}
+
+.catbody {
+  height: 4rem;
+  width: 4rem;
+  /* background-color:white; */
+  position: absolute;
+  bottom: 0.57rem;
+  right: 1rem;
+}
+
+.catbodybottom {
+  height: 2rem;
+
+  width: 4rem;
+  background-color: var(--black);
+  position: absolute;
+  bottom: -0.03rem;
+  right: 0rem;
+  box-shadow: -0.5px 0px 0px rgba(250, 176, 244, 0.997) inset,
+    1px 0px 0px rgba(250, 176, 244, 0.997) inset;
+}
+.catbodytop {
+  height: 2rem;
+  width: 4rem;
+  background-color: var(--black);
+  position: absolute;
+  bottom: 2rem;
+  right: 0rem;
+  border-top-right-radius: 50px;
+  box-shadow: -0.5px 0px 0px rgba(250, 176, 244, 0.997) inset,
+    1.3px 0px 0px rgba(250, 176, 244, 0.997) inset,
+    0px 2px 0px rgba(250, 176, 244, 0.997) inset;
+}
+
+.cathead {
+  width: 4rem;
+  height: 3rem;
+  /* background-color:blue; */
+  position: relative;
+  transform: translateX(1.5rem);
+}
+
+.neck1 {
+  width: 3.6rem;
+  height: 1.1rem;
+  background-color: var(--black);
+  transform: skewX(18deg);
+  position: absolute;
+  bottom: -0.1rem;
+  right: -0.1rem;
+
+  box-shadow: -2px 0px 0px rgba(250, 176, 244, 0.997) inset,
+  1.3px 0px 0px rgba(250, 176, 244, 0.997) inset;
+
+  z-index: 2;
+  animation-delay: 3.4s, 6.2s;
+  animation-fill-mode: forwards, forwards;
+  border-bottom-left-radius: 50px;
+  border-top-left-radius: 20px;
+  animation-name: neck1, neck11;
+  animation-duration: 0.6s, 0.6s;
+  animation-direction: alternate, alternate;
+}
+.neck2 {
+  opacity: 1;
+  width: 3.5rem;
+  height: 1rem;
+  background-color: var(--black);
+  transform: skewX(18deg);
+  position: absolute;
+  bottom: 0.9rem;
+  right: 0.05rem;
+  box-shadow: 1.7px 0px rgba(250, 176, 244, 0.997) inset,
+    -2px 0px rgba(250, 176, 244, 0.997) inset;
+  animation-delay: 3.4s, 6.2s;
+  animation-fill-mode: forwards, forwards;
+  z-index: 2;
+  border-top-left-radius: 1px;
+  animation-name: neck2, neck22;
+  animation-duration: 0.6s, 0.6s;
+  animation-direction: alternate, alternate;
+  transform: skewX(-7deg);
+  border-top-right-radius: 20px;
+}
+
+@keyframes neck1 {
+  from {
+    transform: translate(0rem, 0rem) skewX(18deg);
+  }
+  to {
+    transform: translate(0rem, 0.2rem) skewX(18deg);
+  }
+}
+
+@keyframes neck11 {
+  from {
+    transform: translate(0rem, 0.2rem) skewX(18deg);
+  }
+  to {
+    transform: translate(0rem, 0rem) skewX(18deg);
+  }
+}
+@keyframes neck2 {
+  from {
+    transform: translate(0rem, 0rem) skewX(-7deg);
+  }
+  to {
+    transform: translate(0rem, 0.2rem) skewX(-7deg);
+  }
+}
+@keyframes neck22 {
+  from {
+    transform: translate(0rem, 0.2rem) skewX(-7deg);
+  }
+  to {
+    transform: translate(0rem, 0rem) skewX(-7deg);
+  }
+}
+
+.facehide {
+  z-index: 3;
+  width: 1rem;
+  height: 2rem;
+  border-radius: 50%;
+  background-color: var(--black);
+  position: absolute;
+  top: 1.4rem;
+  right: 0.09rem;
+  animation-name: facehide, facehidee;
+  animation-duration: 0.6s, 0.6s;
+  animation-delay: 3.4s, 6.2s;
+  animation-fill-mode: forwards, forwards;
+}
+@keyframes facehide {
+  from {
+    transform: translate(0rem, 0rem);
+  }
+  to {
+    transform: translate(0rem, 0.2rem);
+  }
+}
+@keyframes facehidee {
+  from {
+    transform: translate(0rem, 0.2rem);
+  }
+  to {
+    transform: translate(0rem, 0rem);
+  }
+}
+
+.ears {
+  width: 3.5rem;
+  height: 2rem;
+  transform: skewX(-7deg);
+  position: absolute;
+  left: 0.5rem;
+  top: 0.2rem;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.ear1 {
+  z-index: 1;
+  width: 1rem;
+  height: 1.5rem;
+  background-color: var(--black);
+  position: absolute;
+  border-bottom-left-radius: 4px;
+  left: 0.23rem;
+  top: 0.3rem;
+  box-shadow: 2px 0px rgba(250, 176, 244, 0.997) inset,
+    -2px 0px rgba(250, 176, 244, 0.997) inset,
+    0px -2px rgba(250, 176, 244, 0.997) inset;
+  border: none;
+  animation-name: ear1, ear11;
+  animation-delay: 3.4s, 6.2s;
+  animation-fill-mode: forwards;
+  animation-duration: 0.6s, 0.6s;
+  transform: skewX(-7deg) rotate(110deg);
+}
+
+@keyframes ear1 {
+  from {
+    transform: translate(0rem, 0rem) skewX(-7deg) rotate(110deg);
+  }
+  to {
+    transform: translate(0rem, 0.2rem) skewX(-7deg) rotate(110deg);
+  }
+}
+
+@keyframes ear11 {
+  from {
+    transform: translate(0rem, 0.2rem) skewX(-7deg) rotate(110deg);
+  }
+  to {
+    transform: translate(0rem, 0rem) skewX(-7deg) rotate(110deg);
+  }
+}
+
+.ear2 {
+  z-index: 1;
+  width: 1rem;
+  height: 1.5rem;
+  background-color: var(--black);
+  transform: skewX(-7deg) rotate(-120deg);
+  position: absolute;
+  border-radius: 4px;
+  left: 1.8rem;
+  top: 0.3rem;
+  box-shadow: 2px 0px rgba(250, 176, 244, 0.997) inset,
+    -2px 0px rgba(250, 176, 244, 0.997) inset,
+    0px -2px rgba(250, 176, 244, 0.997) inset,
+    2px -2px rgba(250, 176, 244, 0.997) inset;
+  border: none;
+  animation-delay: 3.4s, 6.2s;
+  animation-fill-mode: forwards, forwards;
+  animation-name: ear2, ear22;
+  animation-duration: 0.6s, 0.6s;
+}
+
+@keyframes ear2 {
+  from {
+    transform: translate(0rem, 0rem) skewX(-7deg) rotate(-120deg);
+  }
+  to {
+    transform: translate(0rem, 0.2rem) skewX(-7deg) rotate(-120deg);
+  }
+}
+
+@keyframes ear22 {
+  from {
+    transform: translate(0rem, 0.2rem) skewX(-7deg) rotate(-120deg);
+  }
+  to {
+    transform: translate(0rem, 0rem) skewX(-7deg) rotate(-120deg);
+  }
+}
+
+.hider1 {
+  width: 0.7rem;
+  height: 0.8rem;
+  background-color: rgba(250, 176, 244, 0.997);
+  position: absolute;
+  top: 0.99rem;
+  left: 1.8rem;
+  border: none;
+  animation-name: hider1, hider11;
+  animation-duration: 0.6s, 0.6s;
+  animation-delay: 3.4s, 6.2s;
+  animation-fill-mode: forwards, forwards;
+}
+
+@keyframes hider1 {
+  from {
+    transform: translate(0rem, 0rem);
+  }
+  to {
+    transform: translate(0rem, 0.2rem);
+  }
+}
+
+@keyframes hider11 {
+  from {
+    transform: translate(0rem, 0.2rem);
+  }
+  to {
+    transform: translate(0rem, 0rem);
+  }
+}
+
+.tailtop {
+  width: 0.8rem;
+  height: 1rem;
+  background-color: var(--black);
+  position: absolute;
+  bottom: -0.5rem;
+  left: 11.6rem;
+  box-shadow: -0.8rem 0px rgba(240, 232, 239, 0.18),
+    0px 0px rgba(250, 176, 244, 0.997) inset,
+    -0.5px 0px rgba(250, 176, 244, 0.997) inset;
+}
+
+.tailbottom1 {
+  width: 0.8rem;
+  height: 1rem;
+  background-color: var(--black);
+  position: absolute;
+  bottom: -1.5rem;
+  left: 11.6rem;
+  box-shadow: -0.8rem 0px rgba(240, 232, 239, 0.18),
+    0px 0px rgba(250, 176, 244, 0.997) inset,
+    -0.5px 0px rgba(250, 176, 244, 0.997) inset;
+  border-radius: 0px;
+}
+.tailbottom2 {
+  width: 0.8rem;
+  height: 1rem;
+  background-color: var(--black);
+  position: absolute;
+  bottom: -2.5rem;
+  left: 11.6rem;
+  box-shadow: -0.8rem 0px rgba(240, 232, 239, 0.18),
+    0px 0px rgba(250, 176, 244, 0.997) inset,
+    -0.5px 0px rgba(250, 176, 244, 0.997) inset;
+  border-radius: 0px;
+}
+
+.tailbottom3 {
+  width: 0.8rem;
+  height: 1rem;
+  background-color: var(--black);
+  position: absolute;
+  bottom: -3.5rem;
+  left: 11.6rem;
+  box-shadow: -0.8rem 0px rgba(240, 232, 239, 0.18),
+    0px 0px rgba(250, 176, 244, 0.997) inset,
+    -0.5px 0px rgba(250, 176, 244, 0.997) inset;
+  border-bottom-right-radius: 10px;
+  border-bottom-left-radius: 10px;
+  transform-style: preserve-3d;
+}
+
+.tailbottom {
+  z-index: -1;
+  perspective: 1000px;
+  width: 2rem;
+  height: 3rem;
+  position: absolute;
+  bottom: -3.5rem;
+  left: 10.6rem;
+  border-bottom-right-radius: 10px;
+  border-bottom-left-radius: 10px;
+}
+
+.circlee {
+  width: 1rem;
+  height: 1rem;
+  background-color: var(--black);
+  z-index: 10;
+  position: absolute;
+  right: 1rem;
+  top: 0.22rem;
+  border-radius: 50%;
+}
